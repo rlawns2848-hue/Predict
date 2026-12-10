@@ -40,15 +40,18 @@
 
 ## 핵심 코드
 
-| 주제 | 판단 | 코드 |
-| --- | --- | --- |
-| **세&nbsp;테이블&nbsp;한&nbsp;쿼리** | 지역·예측·검증을 각각 부르지 않고 **JOIN 한 번으로** 가져왔습니다. 17행이라 화면에서 합치면 코드가 세 곳으로 흩어집니다 | [`DetailMapper.xml:19`](src/main/resources/mapper/DetailMapper.xml#L19) |
-| **정렬을&nbsp;SQL&nbsp;에서** | `ORDER BY predictedGwh DESC` 로 끝내고 **JS 는 다시 정렬하지 않습니다.** 두 군데서 정렬하면 기준이 어긋났을 때 찾기 어렵습니다 | [`DetailMapper.xml:46`](src/main/resources/mapper/DetailMapper.xml#L46) |
-| **셀마다&nbsp;함수&nbsp;하나** | `makeSidoCell` · `makeForecastCell` 처럼 **셀 종류별로 쪼갰습니다.** 한 함수에서 if 로 나누면 열이 늘 때마다 길어집니다 | [`detail.js:384`](src/main/resources/static/js/detail.js#L384) |
-| **비율&nbsp;막대** | 길이를 이 지역 예측값 ÷ **전체 최댓값**으로 잡았습니다. 절대값으로 그리면 경기도 하나 때문에 나머지가 전부 안 보입니다 | [`detail.js:418`](src/main/resources/static/js/detail.js#L418) |
-| **지역&nbsp;A·B** | 세 번째를 고르면 **A 가 밀려나고 B→A, 새 지역→B** 로 옮겼습니다. 두 곳을 채운 뒤 막아 버리면 쓰는 사람이 먼저 지워야 합니다 | [`detail.js:108`](src/main/resources/static/js/detail.js#L108) |
-| **선택&nbsp;상태&nbsp;공유** | `sessionStorage` 와 `region:selected` 커스텀 이벤트를 썼습니다. 팀원 차트 코드와 **서로를 직접 부르지 않고** 느슨하게 이었습니다 | [`detail.js:33`](src/main/resources/static/js/detail.js#L33) |
-| **CSV** | `Blob` 과 `<a download>` 으로 만들었습니다. 서버에 파일을 만들지 않으니 **엔드포인트도 저장 공간도 필요 없습니다** | [`detail.js:531`](src/main/resources/static/js/detail.js#L531) |
+<table>
+<thead><tr><th width="160">주제</th><th>판단</th><th width="150">코드</th></tr></thead>
+<tbody>
+<tr><td nowrap><b>세 테이블 한 쿼리</b></td><td>지역·예측·검증을 각각 부르지 않고 <b>JOIN 한 번으로</b> 가져왔습니다. 17행이라 화면에서 합치면 코드가 세 곳으로 흩어집니다</td><td nowrap><a href="src/main/resources/mapper/DetailMapper.xml#L19"><code>DetailMapper.xml:19</code></a></td></tr>
+<tr><td nowrap><b>정렬을 SQL 에서</b></td><td><code>ORDER BY predictedGwh DESC</code> 로 끝내고 <b>JS 는 다시 정렬하지 않습니다.</b> 두 군데서 정렬하면 기준이 어긋났을 때 찾기 어렵습니다</td><td nowrap><a href="src/main/resources/mapper/DetailMapper.xml#L46"><code>DetailMapper.xml:46</code></a></td></tr>
+<tr><td nowrap><b>셀마다 함수 하나</b></td><td><code>makeSidoCell</code> · <code>makeForecastCell</code> 처럼 <b>셀 종류별로 쪼갰습니다.</b> 한 함수에서 if 로 나누면 열이 늘 때마다 길어집니다</td><td nowrap><a href="src/main/resources/static/js/detail.js#L384"><code>detail.js:384</code></a></td></tr>
+<tr><td nowrap><b>비율 막대</b></td><td>길이를 이 지역 예측값 ÷ <b>전체 최댓값</b>으로 잡았습니다. 절대값으로 그리면 경기도 하나 때문에 나머지가 전부 안 보입니다</td><td nowrap><a href="src/main/resources/static/js/detail.js#L418"><code>detail.js:418</code></a></td></tr>
+<tr><td nowrap><b>지역 A·B</b></td><td>세 번째를 고르면 <b>A 가 밀려나고 B→A, 새 지역→B</b> 로 옮겼습니다. 두 곳을 채운 뒤 막아 버리면 쓰는 사람이 먼저 지워야 합니다</td><td nowrap><a href="src/main/resources/static/js/detail.js#L108"><code>detail.js:108</code></a></td></tr>
+<tr><td nowrap><b>선택 상태 공유</b></td><td><code>sessionStorage</code> 와 <code>region:selected</code> 커스텀 이벤트를 썼습니다. 팀원 차트 코드와 <b>서로를 직접 부르지 않고</b> 느슨하게 이었습니다</td><td nowrap><a href="src/main/resources/static/js/detail.js#L33"><code>detail.js:33</code></a></td></tr>
+<tr><td nowrap><b>CSV</b></td><td><code>Blob</code> 과 <code>&lt;a download&gt;</code> 으로 만들었습니다. 서버에 파일을 만들지 않으니 <b>엔드포인트도 저장 공간도 필요 없습니다</b></td><td nowrap><a href="src/main/resources/static/js/detail.js#L531"><code>detail.js:531</code></a></td></tr>
+</tbody>
+</table>
 
 ## 보완할 점
 
@@ -61,3 +64,4 @@
 1. **숫자 하나만 보여 주면 판단할 수 없습니다.** 예측값 옆에 정확도 지표를 같이 놓고 나서야 표가 쓸 만해졌습니다.
 2. **같은 일을 두 군데서 하지 않습니다.** 정렬을 SQL 과 JS 양쪽에서 하면 기준이 어긋났을 때 어디가 맞는지 알 수 없습니다.
 3. **팀원 코드와는 느슨하게 잇습니다.** 서로의 함수를 직접 부르는 대신 이벤트로 알려, 상대 코드가 바뀌어도 제 쪽이 안 깨졌습니다.
+
