@@ -1,6 +1,6 @@
 # 전력사용량 예측 모니터링 대시보드
 
-> 전국 17개 시도의 **다음 달 전력 예측치**를 지역끼리 비교하고, 모델이 얼마나 맞히는지 함께 보여 주는 대시보드
+> 전국 17개 시도의 **다음 달 전력 예측치**를 지역끼리 비교하고, 그 예측이 얼마나 정확한지까지 함께 보여 주는 대시보드
 
 ![Java](https://img.shields.io/badge/Java_17-437291?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
@@ -17,7 +17,7 @@
 | 기술        | Java 17 · Spring Boot · MyBatis · MariaDB · Thymeleaf · Chart.js          |
 | 작업일지    | [Notion](https://scratched-ceramic-15c.notion.site/3e290bcc7b07808aae43ddc485a81614) |
 
-예측값 옆에 **정확도 지표를 같이 놓았습니다.** 지난 12개월 동안 모델이 얼마나 잘 맞히는지(MAPE·RMSE·MAE)를 같은 표에서 보여 주어, 숫자를 보는 사람이 스스로 판단할 수 있게 했습니다.
+예측값 옆에 **지난 12개월 정확도 지표(MAPE·RMSE·MAE)를 같은 표에** 놓았습니다. 숫자를 보는 사람이 스스로 판단할 수 있게 했습니다.
 
 ## 내가 담당한 부분
 
