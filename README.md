@@ -52,7 +52,7 @@
 <thead><tr><th width="160">주제</th><th>판단</th><th width="150">코드</th></tr></thead>
 <tbody>
 <tr><td nowrap><b>세 테이블 한 쿼리</b></td><td>지역·예측·검증을 각각 부르지 않고 <b>JOIN 한 번으로</b> 가져왔습니다.<br>17행이라 화면에서 합치면 코드가 세 곳으로 흩어집니다.</td><td nowrap><a href="src/main/resources/mapper/DetailMapper.xml#L19"><code>DetailMapper.xml:19</code></a></td></tr>
-<tr><td nowrap><b>정렬을 SQL 에서</b></td><td><code>ORDER BY predictedGwh DESC</code> 로 끝내고 <b>JS 는 다시 정렬하지 않습니다.</b> 두 군데서 정렬하면 기준이 어긋났을 때 찾기 어렵습니다.</td><td nowrap><a href="src/main/resources/mapper/DetailMapper.xml#L46"><code>DetailMapper.xml:46</code></a></td></tr>
+<tr><td nowrap><b>정렬은 SQL 에서</b></td><td><code>ORDER BY predictedGwh DESC</code> 로 끝내고 <b>JS 는 다시 정렬하지 않습니다.</b> 두 군데서 정렬하면 기준이 어긋났을 때 찾기 어렵습니다.</td><td nowrap><a href="src/main/resources/mapper/DetailMapper.xml#L46"><code>DetailMapper.xml:46</code></a></td></tr>
 <tr><td nowrap><b>셀마다 함수 하나</b></td><td><code>makeSidoCell</code> · <code>makeForecastCell</code> 처럼 <b>셀 종류별로 쪼갰습니다.</b><br>한 함수에서 if 로 나누면 열이 늘 때마다 길어집니다.</td><td nowrap><a href="src/main/resources/static/js/detail.js#L384"><code>detail.js:384</code></a></td></tr>
 <tr><td nowrap><b>비율 막대</b></td><td>길이를 이 지역 예측값 ÷ <b>전체 최댓값</b>으로 잡았습니다.<br>절대값으로 그리면 경기도 하나 때문에 나머지가 전부 안 보입니다.</td><td nowrap><a href="src/main/resources/static/js/detail.js#L418"><code>detail.js:418</code></a></td></tr>
 <tr><td nowrap><b>지역 A·B</b></td><td>세 번째를 고르면 <b>A 가 밀려나고 B→A, 새 지역→B</b> 로 옮겼습니다.<br>두 곳을 채운 뒤 막아 버리면 쓰는 사람이 먼저 지워야 합니다.</td><td nowrap><a href="src/main/resources/static/js/detail.js#L108"><code>detail.js:108</code></a></td></tr>
