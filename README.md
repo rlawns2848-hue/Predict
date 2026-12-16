@@ -18,7 +18,8 @@
 | 작업일지    | [Notion](https://scratched-ceramic-15c.notion.site/3e290bcc7b07808aae43ddc485a81614) |
 | 시연 영상   | [YouTube](https://youtu.be/98vrJBLU5r8) |
 
-예측값 옆에 **지난 12개월 정확도 지표(MAPE·RMSE·MAE)를 같은 표에** 놓았습니다. 숫자를 보는 사람이 스스로 판단할 수 있게 했습니다.
+예측값 옆에 **지난 12개월 정확도 지표(MAPE·RMSE·MAE)를 같은 표에** 놓았습니다. <br>
+예측값을 보는 사람이 스스로 판단할 수 있도록 했습니다.
 
 ## 내가 담당한 부분
 
